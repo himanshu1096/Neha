@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Neha ❤️</title>
+    <style>
+        :root {
+            --pink: #ff4d6d;
+            --dark-red: #c9184a;
+            --bg-pink: #fff0f3;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: var(--bg-pink);
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Small Red Beating & Flying Hearts */
+        .heart {
+            position: absolute;
+            color: #ff0000;
+            user-select: none;
+            pointer-events: none;
+            z-index: -1;
+            animation: floatUp 5s linear forwards, beat 0.7s infinite alternate;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes beat {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.4); }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+            max-width: 400px;
+            width: 90%;
+            border: 2px solid var(--pink);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        h1 {
+            color: var(--dark-red);
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        #changing-text {
+            font-size: 1.2rem;
+            color: #ff4d6d;
+            font-weight: bold;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+            min-height: 100px;
+        }
+
+        button {
+            padding: 12px 28px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        #yes-btn {
+            background-color: var(--pink);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+            z-index: 10;
+        }
+
+        #no-btn {
+            background-color: #f8f9fa;
+            color: #555;
+            border: 1px solid #ddd;
+            position: absolute;
+            transition: 0.15s ease-out;
+        }
+
+        .final-msg {
+            color: var(--dark-red);
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-top: 15px;
+            line-height: 1.2;
+        }
+
+        .celebrate-emoji {
+            font-size: 4rem;
+            animation: beat 0.5s infinite alternate;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="https://pagalatoz.com/wp-content/uploads/2025/12/Gehra-Hua-Dhurandhar.mp3" type="audio/mpeg">
+        </audio>
+
+    <div class="container" id="main-card">
+        <h1>Will you be my Valentine? 💖</h1>
+        <div id="changing-text">Please say yes! ✨</div>
+        
+        <div class="btn-group" id="button-area">
+            <button id="yes-btn">Yes</button>
+            <button id="no-btn">No</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        const text = document.getElementById('changing-text');
+        const music = document.getElementById('bg-music');
+
+        const phrases = [
+            "Are you sure?",
+            "U don't love me na...",
+            "U r really not ready?",
+            "Think again! 🥺",
+            "Please be mine!",
+            "Stop clicking no!!",
+            "I'm gonna cry... 😭",
+            "Just click YES already!"
+        ];
+
+        let clickCount = 0;
+
+        function moveButton() {
+            text.innerText = phrases[clickCount % phrases.length];
+            clickCount++;
+
+            const currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+            yesBtn.style.fontSize = (currentSize + 5) + 'px';
+            yesBtn.style.padding = (currentSize/1.5) + 'px ' + (currentSize * 2) + 'px';
+
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 20);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 20);
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        noBtn.addEventListener('mouseenter', moveButton);
+        noBtn.addEventListener('click', moveButton);
+
+        yesBtn.addEventListener('click', () => {
+            // Start the music
+            music.play();
+            
+            noBtn.style.display = 'none';
+            document.getElementById('main-card').innerHTML = `
+                <div class="celebrate-emoji">💍</div>
+                <div class="final-msg">NEHA YOU ARE MINE</div>
+                <p style="color: #ff4d6d; font-weight: bold; margin-top: 10px;">Forever and Always! 🥰</p>
+                <p style="font-size: 0.8rem; color: #888;">🎶 Gehra Hua is playing...</p>
+            `;
+            
+            for(let i=0; i<60; i++) {
+                setTimeout(createHeart, i * 20);
+            }
+        });
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            const size = (Math.random() * 10 + 12) + 'px';
+            heart.style.fontSize = size;
+            const duration = (Math.random() * 2 + 3) + 's';
+            heart.style.animationDuration = `${duration}, 0.6s`;
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+
+        setInterval(createHeart, 250);
+    </script>
+</body>
+</html>
